@@ -1,0 +1,33 @@
+name: Java HTTP API
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        level: [level-01-get]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build and verify
+        shell: bash
+        working-directory: ${{ matrix.level }}
+        run: ./gradlew clean build
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.level }}-${{ matrix.os }}
+          path: |
+            ${{ matrix.level }}/build/reports/
+            ${{ matrix.level }}/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

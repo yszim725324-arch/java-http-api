@@ -1,0 +1,15 @@
+plugins { id 'application' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+application { mainClass = 'example.ServerMain' }
+repositories { mavenCentral() }
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.20.1'
+    testImplementation platform('org.junit:junit-bom:6.0.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

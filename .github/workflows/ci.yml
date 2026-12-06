@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        level: [level-01-get, level-02-json]
+        level: [level-01-get, level-02-json, level-03-post]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7

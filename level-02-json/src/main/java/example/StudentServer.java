@@ -18,7 +18,7 @@ public class StudentServer implements AutoCloseable {
         .enable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
         .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
     private final List<Student> students = new ArrayList<>(
-        List.of(new Student("001", "김학생", 80)));
+        List.of(new Student("001", "김학생", 90)));
     public StudentServer(int port) throws IOException {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
         server.createContext("/hello", exchange -> {

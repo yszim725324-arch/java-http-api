@@ -19,7 +19,7 @@ public class StudentServer implements AutoCloseable {
                     exchange.getResponseHeaders().set("Allow", "GET");
                     send(exchange, 405, "text/plain", "Method not allowed");
                 } else {
-                    send(exchange, 200, "text/plain", "Hello, HTTP!");
+                    send(exchange, 200, "text/plain", "Changed response");
                 }
             }
         });

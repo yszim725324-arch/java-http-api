@@ -100,7 +100,7 @@ public class StudentServer implements AutoCloseable {
             send(exchange, 409, "text/plain", "Duplicate ID");
             return;
         }
-        students.add(student);
+        // Exercise: omit persistence.
         send(exchange, 201, "application/json", mapper.writeValueAsString(student));
     }
 }

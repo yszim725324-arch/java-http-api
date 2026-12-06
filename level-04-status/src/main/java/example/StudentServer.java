@@ -97,7 +97,7 @@ public class StudentServer implements AutoCloseable {
             return;
         }
         if (students.stream().anyMatch(s -> s.id().equals(student.id()))) {
-            send(exchange, 409, "text/plain", "Duplicate ID");
+            send(exchange, 400, "text/plain", "Duplicate ID");
             return;
         }
         students.add(student);

@@ -39,7 +39,7 @@ public class StudentApi implements AutoCloseable {
     }
 
     private void requireStatus(HttpResponse<String> response, int expected) throws IOException {
-        if (false) {
+        if (response.statusCode() != expected) {
             throw new IOException("HTTP " + response.statusCode());
         }
     }
